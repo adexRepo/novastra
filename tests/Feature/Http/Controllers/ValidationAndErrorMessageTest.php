@@ -25,6 +25,45 @@ class ValidationAndErrorMessageTest extends TestCase
         $this->assertAuthenticatedAs($admin);
     }
 
+    public function test_admin_login_uses_an_isolated_and_understandable_rate_limit(): void
+    {
+        $admin = User::factory()->create(['username' => 'admin-toko', 'role' => 'ADMIN']);
+
+        for ($attempt = 0; $attempt < 5; $attempt++) {
+            $this->post(route('contact.store'), [])->assertSessionHasErrors();
+        }
+
+        $this->post(route('admin.login.store'), [
+            'username' => $admin->username,
+            'password' => 'password',
+        ])->assertRedirect(route('admin.dashboard'));
+
+        $this->post(route('logout'));
+
+        for ($attempt = 0; $attempt < 8; $attempt++) {
+            $this->post(route('admin.login.store'), [
+                'username' => 'ADMIN-TOKO',
+                'password' => 'password-salah',
+            ])->assertSessionHasErrors('username');
+        }
+
+        $this->post(route('admin.login.store'), [
+            'username' => 'admin-toko',
+            'password' => 'password-salah',
+        ])->assertSessionHasErrors('username');
+
+        $limited = $this->post(route('admin.login.store'), [
+            'username' => 'admin-toko',
+            'password' => 'password-salah',
+        ]);
+
+        $limited->assertStatus(429)
+            ->assertSee('Terlalu banyak percobaan dalam waktu singkat.')
+            ->assertSee('5 menit')
+            ->assertSee('Kembali ke login admin')
+            ->assertHeader('Retry-After');
+    }
+
     public function test_customer_validation_messages_are_clear_and_all_are_displayed(): void
     {
         $response = $this->followingRedirects()->from(route('register'))->post(route('register.store'), [

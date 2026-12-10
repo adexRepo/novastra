@@ -20,7 +20,7 @@
         <p class="code">ERROR @yield('code')</p>
         <h1>@yield('title')</h1>
         <p class="message">@yield('message')</p>
-        <a href="{{ route('home') }}">Kembali ke beranda</a>
+        <a href="{{ $returnUrl ?? route('home') }}">{{ $returnLabel ?? 'Kembali ke beranda' }}</a>
     </main>
 </body>
 </html>

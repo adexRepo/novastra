@@ -36,7 +36,7 @@ Route::middleware('guest')->group(function () {
     Route::get('/register', [RegistrationController::class, 'create'])->name('register');
     Route::post('/register', [RegistrationController::class, 'store'])->middleware('throttle:5,15')->name('register.store');
     Route::get('/admin/login', [AuthController::class, 'adminForm'])->name('admin.login');
-    Route::post('/admin/login', [AuthController::class, 'adminLogin'])->middleware('throttle:5,15')->name('admin.login.store');
+    Route::post('/admin/login', [AuthController::class, 'adminLogin'])->middleware('throttle:admin-login')->name('admin.login.store');
 });
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
