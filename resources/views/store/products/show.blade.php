@@ -49,7 +49,7 @@
                     </button>
                 </div>
                 <p class="mt-3 text-sm {{ $product->stock ? 'text-brand-deep' : 'text-red-700' }}">
-                    {{ $product->stock ? "Tersedia {$product->stock} unit" : 'Stok sedang habis' }}
+                    {{ $product->stock ? "Tersedia {$product->stock} pcs" : 'Stok sedang habis' }}
                 </p>
             </div>
         </div>

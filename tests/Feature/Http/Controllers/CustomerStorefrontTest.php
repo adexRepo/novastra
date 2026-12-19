@@ -92,6 +92,16 @@ class CustomerStorefrontTest extends TestCase
             ->assertSee('Hanya yang tersedia');
     }
 
+    public function test_product_detail_displays_stock_quantity_in_pcs(): void
+    {
+        $product = Product::factory()->create(['stock' => 11]);
+
+        $this->get(route('products.show', $product))
+            ->assertOk()
+            ->assertSee('Tersedia 11 pcs')
+            ->assertDontSee('Tersedia 11 unit');
+    }
+
     public function test_deleted_product_cannot_be_opened_even_if_its_status_is_active(): void
     {
         $deletedProduct = Product::factory()->create(['status' => 'ACTIVE', 'is_deleted' => true]);

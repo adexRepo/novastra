@@ -82,7 +82,7 @@
                     <div>
                         <div class="flex justify-between gap-4 text-sm">
                             <span>{{ $product->name }}</span>
-                            <strong>{{ $product->ordered_quantity }} unit</strong>
+                            <strong>{{ $product->ordered_quantity }} pcs</strong>
                         </div>
                         <div class="mt-2 h-2 rounded-full bg-sand">
                             <div class="h-2 rounded-full bg-brand" style="width: {{ min(100, $product->ordered_quantity * 8) }}%"></div>
